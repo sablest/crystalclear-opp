@@ -1,8 +1,8 @@
 name: Daily ledger snapshot
 
 # Once a day, copies the public ledger and every guide manifest it points to into this repository
-# (tools/snapshot.mjs; the texts of guide pages are not copied), commits only if something changed,
-# then checks the copy with
+# (tools/snapshot.mjs; the texts of guide pages are not copied), stamps the newest record with
+# OpenTimestamps (production only; tools/timestamp.sh), commits only if something changed, then checks the copy with
 # tools/verify.mjs — a copy kept here of the site's checker, so the check does not depend on the
 # site. It reads only what any visitor can read. The keys below are publishable keys: the same
 # public key every visitor's browser receives from the site. The only credential is the job's own
@@ -90,6 +90,25 @@ jobs:
           # 2 = nothing usable was downloaded: stop here, commit nothing.
           if [ "$status" -eq 2 ]; then exit 2; fi
 
+      # OpenTimestamps (production only; demo data may be reset, so a stamp on it would prove nothing
+      # useful): stamps the newest record and any spec file without a stamp, and completes earlier stamps.
+      # Only adds files. If the OpenTimestamps servers are down this only warns, and the next run retries;
+      # it never stops the snapshot or its check. How to check a stamp: snapshots/README.md.
+      - name: Install OpenTimestamps
+        if: ${{ matrix.enabled && matrix.target == 'production' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ots"
+          "$RUNNER_TEMP/ots/bin/pip" install --quiet opentimestamps-client==0.8.0
+          echo "$RUNNER_TEMP/ots/bin" >> "$GITHUB_PATH"
+
+      - name: Timestamp the newest record and the spec (OpenTimestamps)
+        if: ${{ matrix.enabled && matrix.target == 'production' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bash tools/timestamp.sh "$OUT" target/spec
+
       - name: Commit if anything changed
         if: ${{ matrix.enabled }}
         env:
@@ -97,6 +116,7 @@ jobs:
         run: |
           cd target
           git add -A .gitattributes snapshots
+          if [ -d spec ]; then git add -A spec; fi # stamps of the spec files (production only)
           if git diff --cached --quiet; then
             echo "No change since the last snapshot: nothing committed."
             exit 0

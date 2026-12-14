@@ -30,6 +30,20 @@ ledger download at <https://crystalclear.guide/ledger>.
 The full recipe for checking every record, worked examples and a checker
 without dependencies are at <https://crystalclear.guide/ledger/verify>.
 
+## Timestamps (OpenTimestamps)
+
+Each activated spec file has an [OpenTimestamps](https://opentimestamps.org) stamp next to it
+(`spec/opp-0.4.md.ots`), made by the daily job the first time it sees the file. Check it at
+<https://opentimestamps.org> (drop the `.ots` file, then `spec/opp-0.4.md`) or with
+`ots verify spec/opp-0.4.md.ots` (needs a Bitcoin Core node; see `snapshots/README.md` for
+`--no-bitcoin`). It proves that this exact text existed no later than the
+Bitcoin block it points to. The stamp for `opp-0.4.md` was made after the protocol
+was activated on 2026-12-01, so it does not prove the 1 December date: that rests on the ledger's own
+`protocol_activated` record and this repository's history.
+
+The newest record of the production ledger is stamped the same way each day new records arrive; see
+"Timestamps" in [`snapshots/README.md`](snapshots/README.md#how-to-check-a-snapshot).
+
 ## Licences
 
 Copyright © 2026 Dmitriy Sobolev. The rights are expected to pass to a French company (SASU)
@@ -39,6 +53,7 @@ once it is founded; this section will then name it.
 | --- | --- | --- |
 | `spec/` | The text of each protocol version | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | `snapshots/*/ledger.json`, `snapshots/*/ledger-rejected.json` | Copies of the public ledger | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| `snapshots/production/timestamps/`, `spec/*.ots` | OpenTimestamps proofs and the small files they stamp | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | `snapshots/*/manifests/` | Published versions of guides (stages, paths, materials, links) | **Not licensed** — see below |
 | `tools/`, `.github/` | The snapshot job and the ledger checker (`verify.mjs`) | [Apache 2.0](LICENSE) |
 | `README.md`, `snapshots/README.md` | These explanations | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
