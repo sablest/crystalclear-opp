@@ -29,3 +29,16 @@ ledger download at <https://crystalclear.guide/ledger>.
 
 The full recipe for checking every record, worked examples and a checker
 without dependencies are at <https://crystalclear.guide/ledger/verify>.
+
+## Timestamps (OpenTimestamps)
+
+Each spec file has an [OpenTimestamps](https://opentimestamps.org) stamp next to it
+(`spec/opp-0.4.md.ots`), made by the daily job the first time it sees the file. Check it at
+<https://opentimestamps.org> (drop the `.ots` file, then `spec/opp-0.4.md`) or with
+`ots verify spec/opp-0.4.md.ots`. It proves that this exact text existed no later than the
+Bitcoin block it points to. The stamp for `opp-0.4.md` was made in December 2026, after the protocol
+was activated on 2026-12-01, so it does not prove the 1 December date: that rests on the ledger's own
+`protocol_activated` record and this repository's history.
+
+The newest record of the production ledger is stamped the same way each day new records arrive; see
+"Timestamps" in [`snapshots/README.md`](snapshots/README.md#how-to-check-a-snapshot).
