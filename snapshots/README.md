@@ -27,8 +27,8 @@ Each folder holds:
   [OpenTimestamps](https://opentimestamps.org) proof that record `N` of the ledger, with the hash named in
   the `.txt` file, existed no later than a given Bitcoin block. See "Timestamps" below.
 
-Files are only ever added. A manifest stays here even after its guide is withdrawn from the site. A
-day with no new records adds no commit.
+Files are only ever added (an `.ots` file is completed once, see below). A manifest stays here even after its guide is withdrawn from the site. A
+day with no new records adds no commit, except to complete a stamp.
 
 **The texts of guide pages are not copied here.** The ledger records every change of a page text as
 a `content_updated` record whose `subject_hash` is the SHA-256 of that text, so anyone who can read
@@ -71,8 +71,7 @@ history (`git log -p snapshots/production/ledger.json`): records are only ever a
 A record that changed or disappeared between two snapshots is exactly what this copy is for.
 
 **4. Check the date with OpenTimestamps.** The copy in git shows what we published and when, but git dates
-are set by whoever makes the commit, us included. A timestamp is the outside witness: since
-2026-12 the daily job puts an [OpenTimestamps](https://opentimestamps.org) stamp on the newest record
+are set by whoever makes the commit, us included. A timestamp is the outside witness: the daily job puts an [OpenTimestamps](https://opentimestamps.org) stamp on the newest record
 of the production ledger each time new records arrive (`snapshots/production/timestamps/`). The
 OpenTimestamps servers collect such stamps and write one combined fingerprint into the Bitcoin
 blockchain, which nobody can back-date.
@@ -86,6 +85,8 @@ blockchain, which nobody can back-date.
 
 Two ways to check a stamp:
 
+Download `record-<N>.txt` and `record-<N>.txt.ots` into one folder. Then:
+
 - **In a browser, nothing to install:** open <https://opentimestamps.org>, drop `record-<N>.txt.ots`
   on the page, then `record-<N>.txt`. It shows the Bitcoin block and its date.
 - **On the command line** (`pip install opentimestamps-client`):
@@ -96,7 +97,8 @@ Two ways to check a stamp:
 
   Full verification asks a Bitcoin Core node on your computer. Without one, run
   `ots --no-bitcoin verify …` instead: it prints the block number and a Merkle root to compare with that
-  block on any block explorer.
+  block on any block explorer (it also prints "Bitcoin disabled" and exits with an error code; that
+  only means it did not check the block itself).
 
 A fresh stamp holds only the promise of the OpenTimestamps servers; Bitcoin confirms it within a few
 hours, and the next daily run writes the full proof into the same `.ots` file (`ots upgrade`), so it can
@@ -104,8 +106,8 @@ then be checked without those servers. A stamp made on a day when the servers di
 the next run instead.
 
 What a stamp does not prove: that a record is true, or that it existed any earlier than that block. It
-proves only "not later than". The first stamps were made in December 2026, after the launch on
-2026-12-01; for the days before them, the evidence is this git history, which we control.
+proves only "not later than". Stamping began some days after the launch on 2026-12-01 (the oldest
+`.ots` file shows when); for the days before it, the evidence is this git history, which we control.
 
 Do not convert line endings or re-format these files: the hashes cover their exact bytes
 (`.gitattributes` keeps git from touching them).

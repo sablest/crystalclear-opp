@@ -97,6 +97,7 @@ jobs:
       - name: Install OpenTimestamps
         if: ${{ matrix.enabled && matrix.target == 'production' }}
         continue-on-error: true
+        timeout-minutes: 5
         run: |
           python3 -m venv "$RUNNER_TEMP/ots"
           "$RUNNER_TEMP/ots/bin/pip" install --quiet opentimestamps-client==0.8.0
@@ -105,6 +106,7 @@ jobs:
       - name: Timestamp the newest record and the spec (OpenTimestamps)
         if: ${{ matrix.enabled && matrix.target == 'production' }}
         continue-on-error: true
+        timeout-minutes: 5
         run: bash tools/timestamp.sh "$OUT" target/spec
 
       - name: Commit if anything changed
