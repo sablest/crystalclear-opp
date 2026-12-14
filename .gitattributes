@@ -2,3 +2,5 @@
 spec/*.md -text
 # Snapshots are hashed byte for byte too (see snapshots/README.md).
 snapshots/** -text
+# Timestamp proofs (OpenTimestamps) are binary.
+*.ots binary
