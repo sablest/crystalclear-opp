@@ -3,7 +3,7 @@
     "dataset": "demo",
     "notice": "Demo dataset — simulated runs, not real customer outcomes.",
     "protocol": "opp/0.4",
-    "generated_at": "2026-12-08T14:41:58.022Z",
+    "generated_at": "2026-12-15T23:30:35.771Z",
     "verify_url": "https://demo.crystalclear.guide/ledger/verify"
   },
   "events": [
@@ -11346,6 +11346,33 @@
       "recorded_at": "2026-12-08",
       "prev_hash": "5a23c636b0e7afc2217af5d03bd2e34077fb0a6f8ece6de63876adc4ab44a5e5",
       "hash": "d7bac782ea3a09dd58570e06b66e5c6c3427376ef9167294b451de40f268bf24"
+    },
+    {
+      "chain_seq": 421,
+      "protocol_version": "opp/0.4",
+      "kind": "run_started",
+      "run_id": "d46e358a-ae23-4751-8349-c0148c87d813",
+      "run_alias": "ZestyNarwhal07",
+      "guide_id": null,
+      "guide_slug": "georgia-residence-permit",
+      "guide_status": "published",
+      "guide_version_id": "d277f339-c461-4f92-bb2a-96a26078d448",
+      "version": 3,
+      "path": "ИП",
+      "is_author": false,
+      "source": "live",
+      "step_id": null,
+      "page_id": null,
+      "target_kind": null,
+      "lang": null,
+      "reason_code": null,
+      "evidence_level": null,
+      "evidence_hash": null,
+      "subject_hash": null,
+      "occurred_at": "2026-12-15",
+      "recorded_at": "2026-12-15",
+      "prev_hash": "d7bac782ea3a09dd58570e06b66e5c6c3427376ef9167294b451de40f268bf24",
+      "hash": "7e889d8aaf7ae5b27eda8a1487f36f61b95e1317070336dddd783d50e7a3a61d"
     }
   ]
 }
