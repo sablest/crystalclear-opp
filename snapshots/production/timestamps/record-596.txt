@@ -1,0 +1,4 @@
+Crystal Clear public ledger (production)
+chain_seq: 596
+hash: c20901448809cdf28a840c4a95ea11f676a81faf57729871fc807bedbdd84f44
+protocol: opp/0.4
